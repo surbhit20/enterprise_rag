@@ -9,10 +9,12 @@ python-dotenv               # For loading configuration from .env files
 requests                    # HTTP library for internal/external API calls
 streamlit                   # Frontend dashboard for the chat interface
 numpy                       # Numerical processing
+pytz                        # Timezone handling for logs
 nest-asyncio                # Support for nested async loops in notebooks/streamlit
 
 # --- GOOGLE CLOUD PLATFORM (GCP) ---
 google-cloud-storage        # GCS for Raw and Processed file storage
+google-cloud-aiplatform     # Vertex AI (Embeddings)
 google-genai                # Google Gen AI SDK (Vertex/Gemini embeddings & chat; replaces deprecated vertexai module)
 google-cloud-discoveryengine # Vertex AI Search services
 google-cloud-documentai     # OCR & PDF Parsing via Cloud API (Replaced heavy local parsing)
@@ -29,8 +31,9 @@ pg8000                      # Postgres driver for Cloud SQL
 # --- LANGCHAIN & AGENTIC ORCHESTRATION ---
 langchain                   # Core LLM orchestration
 langgraph                   # State-machine logic for cyclic agent flows
-langchain-google-genai      # Google Gemini/Vertex via unified google-genai SDK
+langchain-google-vertexai   # Integration for Google LLMs/Embeddings
 langchain-groq              # Integration for lightning-fast Llama 3.3 models
+langchain-community         # Community-contributed tools and loaders
 langchain-openai            # (Optional) OpenAI compatibility layer
 pydantic>=2.0.0             # Data validation and settings management
 
