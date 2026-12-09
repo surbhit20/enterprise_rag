@@ -19,5 +19,5 @@ def parse_office(file_path: str):
 
             return full_text
         except Exception as e:
-            logfire.error(f"❌ Office Parse Failed: {e}")
+            logfire.exception(f"❌ Office Parse Failed: {e}")
             raise e

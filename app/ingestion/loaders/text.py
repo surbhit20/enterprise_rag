@@ -16,5 +16,5 @@ def parse_text(file_path: str):
 
             return text
         except Exception as e:
-            logfire.error(f"❌ Text Parse Failed: {e}")
+            logfire.exception(f"❌ Text Parse Failed: {e}")
             raise e

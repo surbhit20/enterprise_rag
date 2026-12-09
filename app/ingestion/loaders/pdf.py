@@ -59,7 +59,7 @@ def parse_pdf(file_path: str):
             return full_text
 
         except Exception as e:
-            logfire.error(f"❌ Document AI Parse Failed: {e}")
+            logfire.exception(f"❌ Document AI Parse Failed: {e}")
             logfire.info("💡 Ensure the Processor ID is correct and the API is enabled.")
             raise e
 
