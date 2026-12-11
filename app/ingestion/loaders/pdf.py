@@ -29,8 +29,8 @@ def parse_pdf(file_path: str):
             # If small enough, process entirely
             if total_pages <= MAX_PAGES_PER_REQUEST:
                 with open(file_path, "rb") as f:
-                    image_content = f.read()
-                full_text = process_document_chunk(image_content, name)
+                    pdf_bytes = f.read()
+                full_text = process_document_chunk(pdf_bytes, name)
             else:
                 # Split into chunks of MAX_PAGES_PER_REQUEST
                 logfire.info(f"PDF exceeds {MAX_PAGES_PER_REQUEST} pages. Splitting into chunks...")
@@ -64,10 +64,10 @@ def parse_pdf(file_path: str):
             raise e
 
 
-def process_document_chunk(image_content: bytes, name: str) -> str:
+def process_document_chunk(pdf_bytes: bytes, name: str) -> str:
     """Helper function to send a specific byte chunk to Document AI"""
     raw_document = documentai.RawDocument(
-        content=image_content, 
+        content=pdf_bytes,
         mime_type="application/pdf"
     )
 

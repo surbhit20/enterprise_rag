@@ -1,9 +1,9 @@
 import vertexai
-from vertexai.language_models import TextEmbeddingModel
+from vertexai.language_models import TextEmbeddingInput, TextEmbeddingModel
 from app.config import settings
 
 model = None
-BATCH_SIZE = 50 
+BATCH_SIZE = 50
 
 def get_embedding_model():
     global model
@@ -15,18 +15,22 @@ def get_embedding_model():
     return model
 
 def embed_query(query: str):
-    """Embeds a single query string using the stable Vertex AI API."""
+    """Embeds a single search query (task_type=RETRIEVAL_QUERY)."""
     model = get_embedding_model()
-    embeddings = model.get_embeddings([query])
+    inputs = [TextEmbeddingInput(query, task_type="RETRIEVAL_QUERY")]
+    embeddings = model.get_embeddings(inputs)
     return embeddings[0].values
 
 def embed_texts(texts: list[str]):
-    """Embeds a list of text strings in batches."""
+    """Embeds document chunks in batches (task_type=RETRIEVAL_DOCUMENT)."""
     model = get_embedding_model()
     all_embeddings = []
 
     for i in range(0, len(texts), BATCH_SIZE):
-        batch = texts[i:i+BATCH_SIZE]
+        batch = [
+            TextEmbeddingInput(text, task_type="RETRIEVAL_DOCUMENT")
+            for text in texts[i:i+BATCH_SIZE]
+        ]
         embeddings = model.get_embeddings(batch)
         all_embeddings.extend([e.values for e in embeddings])
 

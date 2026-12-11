@@ -29,7 +29,7 @@ qdrant_client = QdrantClient(
     api_key=settings.QDRANT_API_KEY
 )
 
-def upload_to_gcs(data, bucket_name: str, destination_blob_name: str, is_json: bool = False):
+def upload_to_gcs(data, bucket_name: str, destination_blob_name: str, save_as_json: bool = False):
     """
     Uploads a file or JSON data to GCS.
     """
@@ -37,7 +37,7 @@ def upload_to_gcs(data, bucket_name: str, destination_blob_name: str, is_json: b
         try:
             bucket = storage_client.bucket(bucket_name)
             blob = bucket.blob(destination_blob_name)
-            if is_json:
+            if save_as_json:
                 blob.upload_from_string(json.dumps(data), content_type='application/json')
             else:
                 blob.upload_from_filename(data)
@@ -83,7 +83,7 @@ def process_file(file_path: str, filename: str, source_type: str):
             # 4. Upload PROCESSED metadata to GCS
             processed_data = {"filename": filename, "chunks": chunks, "source_type": source_type}
             processed_gcs_path = f"{source_type}/{filename}.json"
-            upload_to_gcs(processed_data, settings.PROCESSED_BUCKET, processed_gcs_path, is_json=True)
+            upload_to_gcs(processed_data, settings.PROCESSED_BUCKET, processed_gcs_path, save_as_json=True)
 
             # 5. Embed and Index in Qdrant
             with logfire.span("🧠 Vectorizing & Indexing"):
