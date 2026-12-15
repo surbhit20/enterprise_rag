@@ -20,14 +20,36 @@ class Settings:
 
     # --- REASONING ENGINE (GROQ) ---
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+    GROQ_FALLBACK_API_KEY = os.getenv("GROQ_FALLBACK_API_KEY")
     GROQ_MODEL = "llama-3.3-70b-versatile"
 
-    
+    # --- LLM GATEWAY (OPENROUTER) ---
+    OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+    OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
+
+    # --- GUARDRAILS (NVIDIA) ---
+    NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
+
+    # --- POSTGRES MEMORY ---
+    DB_HOST = os.getenv("DB_HOST")  # /cloudsql/... (Cloud Run) or hostname (local)
+    DB_USER = os.getenv("DB_USER")
+    DB_PASS = os.getenv("DB_PASS")
+    DB_NAME = os.getenv("DB_NAME", "rag_memory")
+    LOCAL_MODE = os.getenv("LOCAL_MODE", "true").lower() == "true"
+
+    # --- REDIS SEMANTIC CACHE ---
+    REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+    REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+    USE_SEMANTIC_CACHE = os.getenv("USE_SEMANTIC_CACHE", "false").lower() == "true"
+
     # --- OBSERVABILITY ---
     LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "true")
     LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
     LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", "rag_scale_test")
     LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT", "https://api.smith.langchain.com")
+
+    # --- EVALS ---
+    JUDGE_GROQ = os.getenv("JUDGE_GROQ")
 
 settings = Settings()
 

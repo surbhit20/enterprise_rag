@@ -34,7 +34,7 @@ langgraph                   # State-machine logic for cyclic agent flows
 langchain-google-vertexai   # Integration for Google LLMs/Embeddings
 langchain-groq              # Integration for lightning-fast Llama 3.3 models
 langchain-community         # Community-contributed tools and loaders
-langchain-openai            # (Optional) OpenAI compatibility layer
+langchain-openai            # LLM client for OpenRouter (OpenAI-compatible API)
 pydantic>=2.0.0             # Data validation and settings management
 
 # --- DATA INGESTION & OFFICE PARSING ---
@@ -55,9 +55,6 @@ loguru                      # Enhanced logging for Python
 nemoguardrails              # NVIDIA NeMo Guardrails for input/output safety rails
 langchain-nvidia-ai-endpoints #Langchain integration with NVIDIA AI Endpoints
 
-
-# --- LLM GATEWAY ---
-portkey-ai                  # Portkey Gateway for unified LLM routing, fallbacks & observability
 
 # EVALS
 

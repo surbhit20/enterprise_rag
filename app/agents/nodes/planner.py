@@ -2,8 +2,8 @@ from app.agents.state import AgentState
 from app.gateway import get_langchain_llm
 import logfire
 
-# Portkey-backed LLM: fallback + cache + retry — same .invoke() interface as ChatGroq
-llm = get_langchain_llm(feature="planner")
+# OpenRouter-backed LLM
+llm = get_langchain_llm()
 
 def planner_node(state: AgentState):
     """
