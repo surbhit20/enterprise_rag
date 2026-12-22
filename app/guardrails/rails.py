@@ -1,7 +1,7 @@
 import logfire
 from nemoguardrails import RailsConfig, LLMRails
 
-from app.gateway import get_langchain_llm
+from app.gateway import get_guard_llm
 from app.guardrails.colang_rules import COLANG_CONTENT, YAML_CONTENT, RAIL_INDICATORS
 
 
@@ -16,7 +16,7 @@ def initialize_rails() -> None:
     """
     global _rails
 
-    guard_llm = get_langchain_llm(model="meta-llama/llama-3.1-8b-instruct")
+    guard_llm = get_guard_llm()
 
     config = RailsConfig.from_content(
         colang_content=COLANG_CONTENT,

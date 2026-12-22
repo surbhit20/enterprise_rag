@@ -2,8 +2,8 @@ from app.agents.state import AgentState
 from app.gateway import get_langchain_llm
 import logfire
 
-# OpenRouter-backed LLM
-llm = get_langchain_llm()
+# OpenRouter-backed LLM: fallback + cache + retry
+llm = get_langchain_llm(feature="planner")
 
 def planner_node(state: AgentState):
     """

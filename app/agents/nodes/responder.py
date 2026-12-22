@@ -1,6 +1,6 @@
 import logfire
 from app.agents.state import AgentState
-from app.gateway import get_langchain_llm
+from app.gateway import extract_cache_status, get_langchain_llm
 
 # OpenRouter-backed LLM; slightly warmer than the planner for synthesis
 llm = get_langchain_llm().bind(temperature=0.1)
@@ -59,13 +59,22 @@ def generate_node(state: AgentState):
 
     with logfire.span("✍️ LLM Synthesis"):
         try:
-            content = llm.invoke(prompt).content
-            logfire.info("✅ Response synthesised via LLM.")
+            response = llm.invoke(prompt)
+            content = response.content
+
+            if extract_cache_status(response) == "HIT":
+                logfire.info("⚡ Gateway Cache Hit — response served from OpenRouter cache.")
+                plan_update = state["plan"] + ["Cache: Hit ⚡"]
+                status = "Cache hit — instant response."
+            else:
+                logfire.info("✅ Response synthesised via LLM.")
+                plan_update = state["plan"]
+                status = "Response generated."
 
             return {
                 "final_answer": content,
-                "status": "Response generated.",
-                "plan": state["plan"],
+                "status": status,
+                "plan": plan_update,
                 "messages": [{"role": "assistant", "content": content}]
             }
 

@@ -26,6 +26,7 @@ class Settings:
     # --- LLM GATEWAY (OPENROUTER) ---
     OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
     OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
+    OPENROUTER_FALLBACK_MODEL = os.getenv("OPENROUTER_FALLBACK_MODEL", "meta-llama/llama-3.1-8b-instruct")
 
     # --- GUARDRAILS (NVIDIA) ---
     NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
