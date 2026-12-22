@@ -14,7 +14,12 @@ The project uses a `.env` file for local development and **GCP Secrets/Env Vars*
 | Variable | Description | Example |
 | :--- | :--- | :--- |
 | `GROQ_API_KEY` | Key for Llama 3.3 models | `gsk_...` |
-| `GROQ_MODEL` | Specific model version | `llama-3.3-70b-versatile` |
+| `OPENROUTER_MODEL` | Main model: planner + responder | `meta-llama/llama-3.3-70b-instruct` |
+| `OPENROUTER_FALLBACK_MODEL` | Backup for the main model (planner + responder) | `meta-llama/llama-3.1-8b-instruct` |
+| `OPENROUTER_SMALL_MODEL` | Small tasks: guardrails gate, eval summaries | `openai/gpt-oss-20b` |
+| `OPENROUTER_SMALL_FALLBACK_MODEL` | Backup for the small model | `meta-llama/llama-3.1-8b-instruct` |
+| `JUDGE_MODEL` | Eval judge on Groq (non-Meta, so it doesn't grade its own family) | `openai/gpt-oss-120b` |
+| `JUDGE_GROQ_API` | Separate Groq key for the eval judge | `gsk_...` |
 | `GCP_DOC_AI_PROCESSOR_ID` | ID of the OCR parser | `786e...` |
 
 ## 📥 Ingestion & Storage

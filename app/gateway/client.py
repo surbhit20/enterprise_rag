@@ -46,15 +46,29 @@ def get_langchain_llm(feature: str = "rag") -> ChatOpenAI:
     )
 
 
+def small_model_body() -> dict:
+    """
+    OpenRouter request options for small tasks:
+      - Fallback: OPENROUTER_SMALL_MODEL, then OPENROUTER_SMALL_FALLBACK_MODEL on failure
+      - Reasoning: low effort and hidden from the reply (gpt-oss is a reasoning model;
+        models without reasoning ignore this)
+    """
+    return {
+        "models": [settings.OPENROUTER_SMALL_MODEL, settings.OPENROUTER_SMALL_FALLBACK_MODEL],
+        "provider": PROVIDER,
+        "reasoning": {"effort": "low", "exclude": True},
+    }
+
+
 def get_guard_llm() -> ChatOpenAI:
-    """Small, fast model for the guardrails gate. No model fallback or cache."""
+    """Small, fast model for the guardrails gate, with a small fallback. No cache."""
     return ChatOpenAI(
         api_key=settings.OPENROUTER_API_KEY,
         base_url=OPENROUTER_BASE_URL,
-        model="meta-llama/llama-3.1-8b-instruct",
+        model=settings.OPENROUTER_SMALL_MODEL,
         temperature=0,
         max_retries=MAX_RETRIES,
-        extra_body={"provider": PROVIDER},
+        extra_body=small_model_body(),
     )
 
 

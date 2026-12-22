@@ -22,16 +22,17 @@ from openai import OpenAI
 API_URL = os.getenv("BACKEND_URL", "http://localhost:8000") + "/query"
 DELAY_BETWEEN_CALLS = 10   # seconds between /query calls — stays within Groq RPM on main key
 SUMMARIZE_THRESHOLD = 400  # chars — answers shorter than this are used as-is
-SUMMARY_MAX_TOKENS  = 250  # max tokens for the Groq summary call
+SUMMARY_MAX_TOKENS  = 250  # max tokens for the summary call
 
-GROQ_BASE_URL  = "https://api.groq.com/openai/v1"
-SUMMARY_MODEL  = "openai/gpt-oss-20b"   # fast + cheap; llama-3.1-8b-instant was retired by Groq
+from app.config import settings
+from app.gateway.client import OPENROUTER_BASE_URL, small_model_body
+
+SUMMARY_MODEL = settings.OPENROUTER_SMALL_MODEL   # small task: small model, then small fallback
 
 
 def _get_summary_client() -> OpenAI:
-    """Groq client for the summarization step — uses JUDGE_GROQ to avoid touching the prod key."""
-    key = os.getenv("JUDGE_GROQ") or os.getenv("JUDGE_GROQ_API") or os.getenv("GROQ_API_KEY")
-    return OpenAI(api_key=key, base_url=GROQ_BASE_URL)
+    """OpenRouter client for the summarization step."""
+    return OpenAI(api_key=settings.OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
 
 
 def _summarize_for_eval(answer: str, question: str) -> str:
@@ -59,8 +60,7 @@ def _summarize_for_eval(answer: str, question: str) -> str:
             messages=[{"role": "user", "content": prompt}],
             max_tokens=SUMMARY_MAX_TOKENS,
             temperature=0,
-            # gpt-oss reasoning tokens count toward max_tokens; default effort truncates the summary
-            extra_body={"reasoning_effort": "low"},
+            extra_body=small_model_body(),
         )
         summary = resp.choices[0].message.content.strip()
         logfire.info(f"📝 Summarized answer: {len(answer)} chars → {len(summary)} chars")

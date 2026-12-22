@@ -328,13 +328,13 @@ with tab3:
     else:
         st.markdown(
             "Runs all **6 metric experiments** on the stored responses. "
-            "LLM-based metrics use `JUDGE_GROQ` key — samples are scored one at a time "
-            "with 40s cooldowns between samples to stay within Groq's **6,000 TPM** on-demand limit. "
+            "LLM-based metrics are judged by `JUDGE_MODEL` on Groq (`JUDGE_GROQ_API` key) — samples are scored one at a time "
+            "with 40s cooldowns between samples to stay within Groq's **8,000 TPM** limit. "
             "Total runtime: ~50 min."
         )
         st.info(
-            "Token key used: `JUDGE_GROQ` (separate from production key). "
-            "Each sample is processed individually (~2,800 tokens/burst) to avoid the 6,000 TPM ceiling.",
+            "Models used: judge = `JUDGE_MODEL` (Groq), summarizer = `OPENROUTER_SMALL_MODEL` (set in .env). "
+            "Each sample is processed individually (~2,800 tokens/burst).",
             icon="ℹ️",
         )
 

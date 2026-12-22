@@ -2,7 +2,7 @@
 Phase 2 — RAGAS + Tool Correctness metrics.
 
 Key design decisions:
-  - Judge LLM  : Groq openai/gpt-oss-20b via JUDGE_GROQ key (never touches prod key)
+  - Judge LLM  : JUDGE_MODEL on Groq (default openai/gpt-oss-120b) via JUDGE_GROQ_API key
   - Embeddings : Vertex AI text-embedding-004 — same model as production, no PyTorch needed
   - Rate limits: GENERAL_BATCH_SIZE=1 + COOLDOWN_MINI between samples keeps each 60s window
                  well under Groq's 6,000 TPM on_demand ceiling.
@@ -27,8 +27,11 @@ from ragas.metrics.collections import (
     AnswerCorrectness,
 )
 
-GROQ_BASE_URL  = "https://api.groq.com/openai/v1"
-JUDGE_MODEL    = "openai/gpt-oss-20b"   # llama-3.1-8b-instant was retired by Groq
+from app.config import settings
+
+GROQ_BASE_URL   = "https://api.groq.com/openai/v1"
+JUDGE_MODEL     = settings.JUDGE_MODEL   # not Meta, so it doesn't grade its own model family
+EMBEDDING_MODEL = "text-embedding-004"   # Vertex AI, not an LLM
 
 COOLDOWN_STANDARD  = 62    # seconds between experiments
 COOLDOWN_MINI      = 40    # seconds between individual samples within an experiment
@@ -49,10 +52,10 @@ def _build_judge():
     Uses ragas.embeddings.GoogleEmbeddings with use_vertex=True —
     the modern RAGAS interface required by collection metrics (AnswerRelevancy, AnswerCorrectness).
     """
-    api_key = os.getenv("JUDGE_GROQ") or os.getenv("JUDGE_GROQ_API") or os.getenv("GROQ_API_KEY")
-    client  = AsyncOpenAI(api_key=api_key, base_url=GROQ_BASE_URL)
-    # gpt-oss is a reasoning model: keep reasoning short so it fits the token budget + TPM limit
-    llm     = llm_factory(JUDGE_MODEL, provider="openai", client=client, reasoning_effort="low")
+    client  = AsyncOpenAI(api_key=settings.JUDGE_GROQ_API, base_url=GROQ_BASE_URL)
+    # gpt-oss is a reasoning model: low effort keeps answers inside the token budget + Groq TPM
+    extra   = {"reasoning_effort": "low"} if "gpt-oss" in JUDGE_MODEL else {}
+    llm     = llm_factory(JUDGE_MODEL, provider="openai", client=client, **extra)
 
     import vertexai
     from vertexai.language_models import TextEmbeddingModel
@@ -61,11 +64,11 @@ def _build_judge():
     project  = os.getenv("PROJECT_ID", "dmtxpresss")
     location = os.getenv("LOCATION", "us-central1")
     vertexai.init(project=project, location=location)
-    vertex_client = TextEmbeddingModel.from_pretrained("text-embedding-004")
+    vertex_client = TextEmbeddingModel.from_pretrained(EMBEDDING_MODEL)
 
     embeddings = GoogleEmbeddings(
         client=vertex_client,
-        model="text-embedding-004",
+        model=EMBEDDING_MODEL,
         use_vertex=True,
         project_id=project,
         location=location,

@@ -1,6 +1,7 @@
 import logfire
 from nemoguardrails import RailsConfig, LLMRails
 
+from app.config import settings
 from app.gateway import get_guard_llm
 from app.guardrails.colang_rules import COLANG_CONTENT, YAML_CONTENT, RAIL_INDICATORS
 
@@ -11,7 +12,7 @@ _rails: LLMRails | None = None
 def initialize_rails() -> None:
     """
     Build the NeMo LLMRails singleton at app startup.
-    Uses llama-3.1-8b-instruct (via OpenRouter) for fast intent classification at
+    Uses OPENROUTER_SMALL_MODEL (with OPENROUTER_SMALL_FALLBACK_MODEL as backup) for fast intent classification at
     the gate — the heavier default model is reserved for the RAG pipeline.
     """
     global _rails
@@ -24,7 +25,7 @@ def initialize_rails() -> None:
     )
 
     _rails = LLMRails(config, llm=guard_llm)
-    logfire.info("🛡️ NeMo Guardrails initialised (llama-3.1-8b-instruct).")
+    logfire.info(f"🛡️ NeMo Guardrails initialised ({settings.OPENROUTER_SMALL_MODEL} → {settings.OPENROUTER_SMALL_FALLBACK_MODEL}).")
     
     
 

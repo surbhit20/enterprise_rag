@@ -21,18 +21,20 @@ class Settings:
     # --- REASONING ENGINE (GROQ) ---
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
     GROQ_FALLBACK_API_KEY = os.getenv("GROQ_FALLBACK_API_KEY")
-    GROQ_MODEL = "llama-3.3-70b-versatile"
 
     # --- LLM GATEWAY (OPENROUTER) ---
     OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
     OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
     OPENROUTER_FALLBACK_MODEL = os.getenv("OPENROUTER_FALLBACK_MODEL", "meta-llama/llama-3.1-8b-instruct")
+    # Small, fast tasks (guardrails gate, eval summaries): small model, then small fallback
+    OPENROUTER_SMALL_MODEL = os.getenv("OPENROUTER_SMALL_MODEL", "openai/gpt-oss-20b")
+    OPENROUTER_SMALL_FALLBACK_MODEL = os.getenv("OPENROUTER_SMALL_FALLBACK_MODEL", "meta-llama/llama-3.1-8b-instruct")
 
     # --- GUARDRAILS (NVIDIA) ---
     NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
 
     # --- POSTGRES MEMORY ---
-    DB_HOST = os.getenv("DB_HOST")  # /cloudsql/... (Cloud Run) or hostname (local)
+    DB_HOST = os.getenv("DB_HOST")  # /cloudsq l/... (Cloud Run) or hostname (local)
     DB_USER = os.getenv("DB_USER")
     DB_PASS = os.getenv("DB_PASS")
     DB_NAME = os.getenv("DB_NAME", "rag_memory")
@@ -50,7 +52,9 @@ class Settings:
     LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT", "https://api.smith.langchain.com")
 
     # --- EVALS ---
-    JUDGE_GROQ = os.getenv("JUDGE_GROQ")
+    # Eval judge runs on Groq with its own key, so evals never use production quota
+    JUDGE_GROQ_API = os.getenv("JUDGE_GROQ_API") or os.getenv("JUDGE_GROQ")
+    JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b")
 
 settings = Settings()
 
