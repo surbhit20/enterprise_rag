@@ -27,3 +27,10 @@ uv.lock
 
 # Notebooks
 notebooks/
+
+# Local-only files
+/Dockerfile
+/requirements.txt
+/requirements-prod.txt
+.vscode/
+DATA/noisy_data/.gitignore
