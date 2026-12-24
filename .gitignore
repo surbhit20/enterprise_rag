@@ -19,3 +19,8 @@ enterprise_env
 commands.md
 pyproject.toml
 uv.lock
+# Terraform
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
