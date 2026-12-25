@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy eval code + golden dataset
 COPY evals/ ./evals/
+# evals imports app.config and app.gateway.client. Without the app/ package,
+# "import app" resolves to evals/app.py (Streamlit's script dir) → circular import.
+COPY app/ ./app/
 
 ENV PYTHONUNBUFFERED=1
 ENV PORT=8080
