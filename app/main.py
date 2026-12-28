@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 
-app = FastAPI(title="Enterprise Agentic RAG API")
+app = FastAPI(title="Kubey API")
 
 
 @app.on_event("startup")
@@ -33,7 +33,7 @@ class QueryRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Enterprise LangGraph RAG API is live."}
+    return {"message": "Kubey API is live."}
 
 
 @app.get("/graph")

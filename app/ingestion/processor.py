@@ -46,7 +46,7 @@ qdrant_client = QdrantClient(
 
 # ── FastAPI app (used in Cloud Run / Eventarc webhook mode) ──────────────────
 
-app = FastAPI(title="RAG Ingestion Service")
+app = FastAPI(title="Kubey Ingestion Service")
 
 
 @app.get("/")

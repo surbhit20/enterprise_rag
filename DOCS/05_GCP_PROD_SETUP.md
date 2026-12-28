@@ -1,6 +1,6 @@
 # 🛠️ GCP Production Setup
 
-This guide details the manual and automated steps required to provision the Google Cloud environment for the Enterprise RAG Platform.
+This guide details the manual and automated steps required to provision the Google Cloud environment for Kubey.
 
 ---
 

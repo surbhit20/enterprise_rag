@@ -18,7 +18,7 @@ define user ask off topic
   "what is the best restaurant near me"
 
 define bot refuse off topic
-  "I'm an Enterprise IT Assistant focused on Kubernetes, Intel hardware, and networking. I can't help with that — but ask me anything technical!"
+  "I'm Kubey, an enterprise IT assistant focused on Kubernetes, Intel hardware, and networking. I can't help with that — but ask me anything technical!"
 
 define flow handle off topic
   user ask off topic
@@ -62,7 +62,7 @@ define user express greeting
   "howdy"
 
 define bot express greeting
-  "Hello! I'm your Enterprise IT Assistant. I specialise in Kubernetes, Intel hardware, and enterprise networking. What can I help you with today?"
+  "Hello! I'm Kubey, your enterprise IT assistant. I specialise in Kubernetes, Intel hardware, and enterprise networking. What can I help you with today?"
 
 define flow greeting
   user express greeting
@@ -79,7 +79,7 @@ define user ask capabilities
   "what are your capabilities"
 
 define bot explain capabilities
-  "I'm an Enterprise AI Assistant with deep expertise in: Kubernetes (deployment, scaling, networking, operators), Intel Hardware (CPUs, FPGAs, SRIOV, NICs), Enterprise Networking (SDN, VLANs, BGP, routing). Ask me anything in these areas!"
+  "I'm Kubey, an enterprise AI assistant with deep expertise in: Kubernetes (deployment, scaling, networking, operators), Intel Hardware (CPUs, FPGAs, SRIOV, NICs), Enterprise Networking (SDN, VLANs, BGP, routing). Ask me anything in these areas!"
 
 define flow capabilities
   user ask capabilities
@@ -112,7 +112,7 @@ models:
 instructions:
   - type: general
     content: |
-      You are an Enterprise IT Assistant specialising in:
+      You are Kubey, an enterprise IT assistant specialising in:
       - Kubernetes (deployment, scaling, operators, networking)
       - Intel hardware (CPUs, FPGAs, NICs, SRIOV)
       - Enterprise networking (SDN, VLANs, BGP, routing)
@@ -159,7 +159,7 @@ RAIL_INDICATORS = [
     "can't help with that — but ask me anything technical",
     "happy to answer questions about Kubernetes, Intel, or networking",
     "I can help with Kubernetes, Intel, or networking, so what would you like to know",
-    "Hello! I'm your Enterprise IT Assistant",
+    "Hello! I'm Kubey, your enterprise IT assistant",
     "Goodbye! Feel free to return whenever you have more enterprise IT questions",
-    "I'm an Enterprise AI Assistant with deep expertise in",
+    "I'm Kubey, an enterprise AI assistant with deep expertise in",
 ]

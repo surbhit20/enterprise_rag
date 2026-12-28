@@ -1,4 +1,4 @@
-# Enterprise Agentic RAG
+# Kubey
 
 An agentic RAG (retrieval-augmented generation) assistant that answers technical questions about Kubernetes, Intel hardware and networking from a private document set. It runs as four microservices on Google Cloud Run, and Terraform provisions the infrastructure.
 

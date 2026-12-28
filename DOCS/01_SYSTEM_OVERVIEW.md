@@ -1,4 +1,4 @@
-# 🤖 Enterprise Agentic RAG: System Overview
+# 🤖 Kubey: System Overview
 
 A production-grade, state-of-the-art RAG system built for speed, scalability, and deep observability. This platform leverages **LangGraph** to handle complex reasoning and **Google Cloud** to handle massive data scales.
 
