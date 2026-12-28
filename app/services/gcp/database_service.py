@@ -28,6 +28,7 @@ def get_db_pool():
         return None
 
     try:
+        from psycopg.rows import dict_row
         from psycopg_pool import ConnectionPool
 
         # Unix socket path (Cloud Run): /cloudsql/project:region:instance
@@ -36,7 +37,15 @@ def get_db_pool():
             f"host={db_host} dbname={db_name} user={db_user} password={db_pass}"
         )
 
-        _pool = ConnectionPool(conninfo, min_size=1, max_size=5, open=True)
+        # PostgresSaver requires these settings: setup() runs CREATE INDEX
+        # CONCURRENTLY (needs autocommit) and rows are read by column name.
+        _pool = ConnectionPool(
+            conninfo,
+            min_size=1,
+            max_size=5,
+            open=True,
+            kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
+        )
         logfire.info("✅ Postgres connection pool initialized")
         return _pool
 

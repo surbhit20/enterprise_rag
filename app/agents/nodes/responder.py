@@ -22,8 +22,10 @@ def generate_node(state: AgentState):
     if query == "CONVERSATIONAL":
         logfire.info("Generating conversational response using memory.")
         prompt = f"""
-        You are Kubey, a friendly and helpful enterprise AI assistant.
+        You are Kubey, a friendly enterprise IT assistant for Kubernetes, Intel hardware and enterprise networking.
         Answer the user's latest message using the CONVERSATION HISTORY below.
+        If the user greets you, introduce yourself as Kubey and briefly say what you can help with.
+        If asked what you can do, mention only those three topics. Do not offer help with anything else.
 
         CONVERSATION HISTORY:
         {history_str}
