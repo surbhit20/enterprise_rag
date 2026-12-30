@@ -17,9 +17,11 @@ import hashlib
 import numpy as np
 import logfire
 
-DISTANCE_THRESHOLD = float(os.getenv("CACHE_DISTANCE_THRESHOLD", "0.15"))
+# Keep this tight: "enable SR-IOV" vs "disable SR-IOV" is only 0.07 apart.
+DISTANCE_THRESHOLD = float(os.getenv("CACHE_DISTANCE_THRESHOLD", "0.05"))
 CACHE_TTL = int(os.getenv("CACHE_TTL_SECONDS", "3600"))
-KEY_PREFIX = "sem_cache:"
+# Bump the version when the caching rules change, so old entries are ignored.
+KEY_PREFIX = "sem_cache:v2:"
 
 _client = None
 

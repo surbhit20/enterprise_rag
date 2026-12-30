@@ -72,8 +72,14 @@ def query(request: QueryRequest):
                 "sources": [],
             }
 
-        # Gate 2: Semantic Cache — serve instantly if a similar query was answered before
-        if os.getenv("USE_SEMANTIC_CACHE", "false").lower() == "true":
+        # Gate 2: Semantic Cache — serve instantly if a similar query was answered before.
+        # The cache is shared by all users, so only use it for the first message in a
+        # thread: later answers can depend on that thread's history.
+        use_cache = (
+            os.getenv("USE_SEMANTIC_CACHE", "false").lower() == "true"
+            and not rag_agent.get_state(config).values.get("messages")
+        )
+        if use_cache:
             try:
                 from app.services.gcp.redis_semantic_cache import check_cache
                 cached = check_cache(q)
@@ -94,8 +100,12 @@ def query(request: QueryRequest):
 
         answer = final_output.get("final_answer", "")
 
-        # Store successful answer in semantic cache for future hits
-        if os.getenv("USE_SEMANTIC_CACHE", "false").lower() == "true" and answer:
+        # Only cache answers built from retrieved documents, never conversational ones
+        from_documents = (
+            final_output.get("current_query") != "CONVERSATIONAL"
+            and final_output.get("documents")
+        )
+        if use_cache and from_documents and answer:
             try:
                 from app.services.gcp.redis_semantic_cache import set_cache
                 set_cache(q, answer)

@@ -32,7 +32,7 @@ A request goes through guardrails, then a semantic cache, then a LangGraph agent
 ### Request flow (`POST /query`)
 
 1. **Guardrails.** NeMo Guardrails with Colang rules blocks off-topic questions and jailbreak attempts, and handles greetings. It runs on a small, fast model.
-2. **Semantic cache** (optional). The query is embedded and compared against cached queries in Redis by cosine distance. If one is within `CACHE_DISTANCE_THRESHOLD` (default 0.15), the cached answer is returned.
+2. **Semantic cache** (optional). The query is embedded and compared against cached queries in Redis by cosine distance. If one is within `CACHE_DISTANCE_THRESHOLD` (default 0.05), the cached answer is returned.
 3. **LangGraph agent.**
    - **Planner** decides whether the question needs a document search. If it does, the planner rewrites it into a search query. If the message is small talk or can be answered from chat history, the planner skips retrieval.
    - **Retriever** embeds the query with Vertex AI `text-embedding-004`, pulls the top 15 chunks from Qdrant, and reranks them with FlashRank (a local ONNX cross-encoder) down to the top 5.
@@ -173,7 +173,7 @@ These variables are read in [app/config.py](app/config.py). Variables marked *re
 | `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` | Cloud SQL Postgres, used when `LOCAL_MODE=false` |
 | `USE_SEMANTIC_CACHE` | Turns on the Redis semantic cache (default `false`) |
 | `REDIS_HOST`, `REDIS_PORT` | Redis connection |
-| `CACHE_DISTANCE_THRESHOLD`, `CACHE_TTL_SECONDS` | Cache match distance (default `0.15`) and expiry (default `3600`) |
+| `CACHE_DISTANCE_THRESHOLD`, `CACHE_TTL_SECONDS` | Cache match distance (default `0.05`) and expiry (default `3600`) |
 | `LOGFIRE_TOKEN` | Logfire tracing |
 | `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | LangSmith tracing |
 | `JUDGE_GROQ_API`, `JUDGE_MODEL` | Eval judge key and model (default `openai/gpt-oss-120b`) |
